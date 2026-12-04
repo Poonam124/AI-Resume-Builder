@@ -5,7 +5,7 @@ import RichTextEditor from '../RichTextEditor';
 import { Minus, Plus } from 'lucide-react';
 import { ResumeInfoContext } from './../../../../context/ResumeInfoContext';
 import { useParams } from 'react-router-dom';
-import GlobalApi from '@/service/GlobalApi';
+import Global from './../../../../../service/Global';
 import { toast } from 'react-hot-toast';
 import { LoaderCircle } from 'lucide-react';
 
@@ -23,7 +23,7 @@ const formField={
 }
 function Experience() {
 
-    const[experienceList,setExperienceList]=useState([formField])
+    const[experiennceList,setExperienceList]=useState([formField])
     const params = useParams();
 
 
@@ -35,11 +35,11 @@ function Experience() {
             
             const data = {
                 data:{
-                    experience:List
+                    experience:experiennceList
                 }
             }
     
-          GlobalApi.UpdateResumeDetail(params?.resumeId, data).then((res) => {
+          Global.UpdateResumeDetail(params?.resumeId, data).then((res) => {
                 console.log("Resume Updated Successfully", res);
                         
                         setLoading(false);
@@ -57,7 +57,7 @@ function Experience() {
 
 
     const handleChange=(index,event)=>{
-        const newEntries=experienceList.slice();
+        const newEntries=experiennceList.slice();
         const {name,value}=event.target;
         newEntries[index][name]=value;
         setExperienceList(newEntries)
@@ -68,7 +68,7 @@ function Experience() {
     const[loading,setLoading]=useState(false)
 
     const AddNewExperience=()=>{
-        setExperienceList([...experienceList,{
+        setExperienceList([...experiennceList,{
             title:'',
             companyName:'',
             city:'',
@@ -79,11 +79,11 @@ function Experience() {
         }])
     }
     const RemoveExperience = () => {
-        setEducationalList((experienceList) => experienceList.slice(0, -1));
+        setEducationalList((experiennceList) => experiennceList.slice(0, -1));
   };
 
     const handleRichTextEditor=(e,name,index)=>{
-        const newEntries=experienceList.slice();
+        const newEntries=experiennceList.slice();
         newEntries[index][name]=e.target.value;
         setExperienceList(newEntries)
     }
@@ -92,9 +92,9 @@ function Experience() {
 
     useEffect(()=>{
         setResumeInfo({...resumeInfo,
-            experience:experienceList
+            experience:experiennceList
         })
-    },[experienceList])
+    },[experiennceList])
 
      
 return (
@@ -104,7 +104,7 @@ return (
             <p className="text-sm text-gray-600 mb-6">Add your previous/current job experience</p>
 
             <div>
-                {experienceList.map((item, index) => (
+                {experiennceList.map((item, index) => (
                     <div
                         key={index}
                         className="relative grid grid-cols-1 md:grid-cols-2 gap-4 border border-gray-100 p-4 mb-5 rounded-lg hover:shadow transition-shadow duration-150"

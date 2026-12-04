@@ -6,7 +6,7 @@ import { LoaderCircle } from "lucide-react";
 import { ResumeInfoContext } from "./../../../../context/ResumeInfoContext";
 import { useContext } from "react";
 import { useParams } from "react-router-dom";
-import GlobalApi from "@/service/GlobalApi";
+import Global from "./../../../../../service/Global";
 import { toast } from "react-toastify";
 
 
@@ -58,7 +58,7 @@ function Education() {
         education:educationaList
         }
     }
-    GlobalApi.UpdateResumeDetail(params.resumeId,data).then(resp=>{
+    Global.UpdateResumeDetail(params.resumeId,data).then(resp=>{
         console.log(resp);
         setLoading(false)
         toast('Details Updated')

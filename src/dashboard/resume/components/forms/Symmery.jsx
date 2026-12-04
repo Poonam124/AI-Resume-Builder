@@ -1,18 +1,16 @@
 import React from "react";
-import { Button } from '@/components/ui/button';
-import { Textarea } from "@/components/ui/textarea";
-import { Theme } from "@radix-ui/themes"
+import { TextArea, Theme } from "@radix-ui/themes";
 import "@radix-ui/themes/styles.css";
 import { useContext } from "react";
-import { ResumeInfoContext } from "@/context/ResumeInfoContext";
+import { ResumeInfoContext } from "../../../../context/ResumeInfoContext";
 import { useEffect } from "react";
-import GlobalApi from "@/service/GlobalApi";
+import Global from "./../../../../../service/Global";
 import { Toaster, toast } from "react-hot-toast";
 import { Brain, Copy, LoaderCircle } from "lucide-react";
 import { useParams } from "react-router-dom";
-import { runGeneration } from "@/service/AIanswer";
+import { fetchFromGemini } from "./../../../../../service/AIModal";
 
-const Summary = ({ enabledNext }) => {
+function Symmery({ enabledNext }) {
   const { resumeInfo, setResumeInfo } = useContext(ResumeInfoContext);
   const [summary, setSummary] = React.useState();
   const [loading, setLoading] = React.useState(false);
@@ -24,7 +22,7 @@ const Summary = ({ enabledNext }) => {
 
   const GenerateSummaryFromAI = async () => {
     setLoading(true);
-    const result = await runGeneration(prompt);
+    const result = await fetchFromGemini(prompt);
     setLoading(false);
 
     setAiGenerateSummneryList(result);
@@ -46,7 +44,7 @@ const Summary = ({ enabledNext }) => {
       },
     };
 
-    GlobalApi.UpdateResumeDetail(params?.resumeId, data).then(
+    Global.UpdateResumeDetail(params?.resumeId, data).then(
       (res) => {
         console.log("Resume Updated Successfully", res);
         enabledNext(true);
@@ -159,4 +157,4 @@ const Summary = ({ enabledNext }) => {
   );
 }
 
-export default Summary;
+export default Symmery;

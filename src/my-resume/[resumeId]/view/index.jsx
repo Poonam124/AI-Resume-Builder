@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import Header from '../../../components/custom/Header'
+import Header from '../../../components/Header'
 import ResumePreview from '../../../dashboard/resume/components/ResumePreview'
 import { ResumeInfoContext } from '../../../context/ResumeInfoContext';
-import GlobalApi from '@/service/GlobalApi';
+import Global from '../../../../service/Global';
 import { useParams } from 'react-router-dom';
 import { Download, Share, Share2Icon } from 'lucide-react';
 import { RWebShare } from 'react-web-share';
@@ -16,7 +16,7 @@ function ViewResume() {
 
   const GetResumeInfo=()=>{
         console.log(params)
-        GlobalApi.GetResumeById(params?.resumeId).then(resp=>{
+        Global.GetResumeById(params?.resumeId).then(resp=>{
           console.log(resp.data.data)
           setResumeInfo(resp.data.data)
         })

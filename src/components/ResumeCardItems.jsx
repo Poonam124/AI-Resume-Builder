@@ -1,11 +1,11 @@
-import { Ellipsis, EllipsisVertical, Loader2Icon, Notebook } from "lucide-react";
+import { Ellipsis, EllipsisVertical, Notebook } from "lucide-react";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import GlobalApi from "@/service/GlobalApi";
-import cv from "@/assets/cv.jpeg";
-import * as AlertDialog from "@/components/ui/alert-dialog";
-// import toast from "sonner";
+import Global from "../../service/Global";
+import cv from "../assets/cv.png";
+import * as AlertDialog from "@radix-ui/react-alert-dialog";
+import toast from "react-hot-toast";
 
 function ResumeCardItems({ resume,refreshData }) {
   const navigation = useNavigate();
@@ -14,7 +14,7 @@ function ResumeCardItems({ resume,refreshData }) {
 
   const onDelete = () => {
     setLoading(true);
-    GlobalApi.DeleteResumeById(resume.documentId).then(
+    Global.DeleteResumeById(resume.documentId).then(
       (resp) => {
         console.log(resp);
         toast.success("Resume Deleted!");
@@ -113,28 +113,6 @@ function ResumeCardItems({ resume,refreshData }) {
             </DropdownMenu.Content>
           </DropdownMenu.Portal>
         </DropdownMenu.Root>
-
-        <AlertDialog open={openAlert}>
-  <AlertDialogTrigger render={<Button variant="outline" />}>
-    Show Dialog
-  </AlertDialogTrigger>
-  <AlertDialogContent>
-    <AlertDialogHeader>
-      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-      <AlertDialogDescription>
-        This action cannot be undone. This will permanently delete your account
-        from our servers.
-      </AlertDialogDescription>
-    </AlertDialogHeader>
-    <AlertDialogFooter>
-      <AlertDialogCancel onClick={()=>setOpenAlert(false)} >Cancel</AlertDialogCancel>
-      <AlertDialogAction onClick={onDelete}
-      disabled={loading}>
-        {loading? <Loader2Icon className="animate-spin"/>:'Delete'}
-        Continue</AlertDialogAction>
-    </AlertDialogFooter>
-  </AlertDialogContent>
-</AlertDialog>
       </div>
     </div>
   );

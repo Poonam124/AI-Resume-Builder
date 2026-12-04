@@ -1,8 +1,5 @@
-import React, { useContext } from 'react'
-import * as Popover from '@/components/ui/popover';
-import { LayoutGrid } from 'lucide-react';
-import { Button } from '@/components/ui/button'
-import { ResumeInfoContext } from '@/context/ResumeInfoContext';
+import React from 'react'
+import * as Popover from '@radix-ui/react-popover';
 
 
 function ThemeColor() {
@@ -43,16 +40,14 @@ function ThemeColor() {
     "#E0FFFF", // Light Cyan
      
     ]
-
-    const {resumeInfo, setResumeInfo}=useContext(ResumeInfoContext)
   return (
     <div>
         <Popover.Root>
       {/* Trigger button */}
       <Popover.Trigger asChild>
-        <Button className='rounded-lg flex gap-2 border border-gray-300 p-2 ' variant="outline" size="sm">
+        <button className='rounded-lg flex gap-2 border border-gray-300 p-2 ' variant="outline" size="sm">
                   <LayoutGrid/>Theme
-                </Button>
+                </button>
       </Popover.Trigger>
 
       {/* Popover Content */}
@@ -61,7 +56,7 @@ function ThemeColor() {
           className="bg-white shadow-md p-4 rounded-lg border border-gray-200"
           sideOffset={5} // distance from trigger
         >
-          <p className="text-sm text-gray-800">Select theme color</p>
+          <p className="text-sm text-gray-800">This is the popover content.</p>
           <Popover.Close
             className="absolute top-2 right-2 text-gray-400 hover:text-gray-700"
             aria-label="Close"

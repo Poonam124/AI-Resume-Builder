@@ -1,10 +1,12 @@
 import React from 'react'
 
-const SummaryPreview = ({resumeInfo}) => {
+function SummaryPreview({resumeInfo}) {
   return (
-    <p className='text-xs'>
-      {resumeInfo?.summary}
-    </p>
+    <div>
+      <p className='text-xs'>
+        {resumeInfo?.summary}
+      </p>
+    </div>
   )
 }
 

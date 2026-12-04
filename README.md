@@ -6,7 +6,7 @@ This project combines the power of AI with a user-friendly interface to help job
 
 ---
 
-![Sample](https://raw.githubusercontent.com/Poonam124/AI-resume-builder/main/public/Sample.png)
+![Sample](https://raw.githubusercontent.com/Poonam124/ai-resume-builder/main/public/Sample.png)
 
 
 ## 🚀 Features
@@ -36,9 +36,9 @@ This project combines the power of AI with a user-friendly interface to help job
 ---
 
 
-![homepage](https://raw.githubusercontent.com/Poonam124/AI-resume-builder/main/public/homepage.png)
-![resume1](https://raw.githubusercontent.com/Poonam124/AI-resume-builder/main/public/resume1.png)
-![resume2](https://raw.githubusercontent.com/Poonam124/AI-resume-builder/main/public/resume2.png)
+![homepage](https://raw.githubusercontent.com/Poonam124/ai-resume-builder/main/public/homepage.png)
+![resume1](https://raw.githubusercontent.com/Poonam124/ai-resume-builder/main/public/resume1.png)
+![resume2](https://raw.githubusercontent.com/Poonam124/ai-resume-builder/main/public/resume2.png)
 
 ## 🧠 How It Works
 

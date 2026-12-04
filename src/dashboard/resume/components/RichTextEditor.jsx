@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
-import { Button } from '@/components/ui/button'
 import {BtnBold, BtnBulletList, BtnClearFormatting, BtnItalic, BtnLink, BtnNumberedList, BtnStrikeThrough, BtnStyles, BtnUnderline, Editor, EditorProvider, HtmlButton, Separator, Toolbar} from 'react-simple-wysiwyg';
 import { Brain, Copy, LoaderCircle } from "lucide-react";
-import { runGeneration } from "@/service/AIanswer";
+import { runGeneration } from "./../../../../service/AIanswer";
 import { useContext} from 'react';
 import { ResumeInfoContext } from './../../../context/ResumeInfoContext';
 import { Toaster,toast } from "react-hot-toast";
@@ -14,7 +13,7 @@ import { marked } from "marked";
 function RichTextEditor({onRichTextEditorChange,index}) {
     const [value, setValue] = useState("");
     const [loading, setLoading] = React.useState(false);
-    const {resumeInfo, setResumeInfo}=useContext(ResumeInfoContext);
+    const {resumeInfo,setResumeInfo}=useContext(ResumeInfoContext)
     const PROMPT=`position title: ${resumeInfo.experience[index]?.title} , Depends on position title give me 5-7 one line bullet points for my experience in resume keep them short and crisp`;
     const [htmlContent,setHtmlContent]=useState("");
     const GenerateSummaryFromAI=async ()=>{

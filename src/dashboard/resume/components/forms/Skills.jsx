@@ -6,10 +6,9 @@ import { Minus, Plus } from "lucide-react";
 import { LoaderCircle } from "lucide-react";
 import { ResumeInfoContext } from "./../../../../context/ResumeInfoContext";
 import { useContext } from 'react';
-import GlobalApi from "@/service/GlobalApi";
+import Global from "./../../../../../service/Global";
 import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-
 
 
 function Skills() {
@@ -48,7 +47,7 @@ function Skills() {
                     skills:skillsList
                     }
                 }
-                GlobalApi.UpdateResumeDetail(params.resumeId,data).then(resp=>{
+                Global.UpdateResumeDetail(params.resumeId,data).then(resp=>{
                     console.log(resp);
                     setLoading(false)
                     toast('Details Updated')

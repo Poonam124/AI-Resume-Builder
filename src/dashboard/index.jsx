@@ -1,37 +1,55 @@
-import React, { useEffect, useState } from 'react'
-import AddResume from './components/AddResume'
-import { useUser } from '@clerk/clerk-react'
-import GlobalApi from '@/service/GlobalApi';
-import ResumeCardItem from './components/ResumeCardItem';
+import React from "react";
+import AddResume from "../components/AddResume";
+import { useUser } from "@clerk/clerk-react";
+import { useEffect } from "react";
+import GlobalApi from "../../service/Global";
+import ResumeCardItems from "./../components/ResumeCardItems";
 
-const Dashboard = () => {
 
-  const {user}=useUser();
-  const [resumeList, setResumeList]=useState([]);
-  useEffect(()=>{
-    user&&GetResumesList()
-  },[user])
 
-  //Used to get users Resume List
+function Dashboard() {
+  const { user } = useUser();
+  const [resumeList, setResumeList] = React.useState([]);
 
-  const GetResumesList=()=>{
-    GlobalApi.GetUserResumes(user?.primaryEmailAddress?.emailAddress).then(resp=>{
-      setResumeList(resp.data.data);
-    })
-  }
+  useEffect(() => {
+    user && GetResumesList();
+  }, [user]);
+
+  const GetResumesList = () => {
+    GlobalApi.GetUserResumes(user?.primaryEmailAddress?.emailAddress).then(
+      (resp) => {
+        setResumeList(resp.data.data);
+        console.log("User Resumes:", resp.data.data);
+      }
+    );
+  };
   return (
-    <div className='p-10 md:px-20 lg:px-32'>
-      <h2 className='font-bold text-2xl'>My Resume</h2>
-      <p>Start Creating AI resume to your next Job role</p>
-      <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 mt-10'>
-        <AddResume/>
-        {resumeList.length>0&&resumeList.map((resume,index)=>(
-          <ResumeCardItem resume={resume} key={index} refreshData={GetResumesList} />
-        ))}
+    <>
+      <div className="max-w-4xl p-6 ml-4">
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold mb-4 text-gray-800">My Resume</h1>
+          <p className="text-xl text-gray-600">
+            Start Creating AI resumes for your next Job role
+          </p>
+        </div>
+       <div
+  className="flex flex-wrap justify-start gap-12 mt-10 px-10"
+>
+  <AddResume />
+  {resumeList.map((resume, index) => (
+    <ResumeCardItems resume={resume} key={index} refreshData={GetResumesList} />
+  ))}
+</div>
+
+
+
+
+
+
+
       </div>
-    </div>
-    
-  )
+    </>
+  );
 }
 
-export default Dashboard
+export default Dashboard;
